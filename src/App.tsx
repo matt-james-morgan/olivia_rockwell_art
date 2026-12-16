@@ -7,6 +7,7 @@ import Gallery from "./components/Gallery";
 import About from "./components/About";
 import Footer from "./components/Footer";
 import {
+  Navigate,
   Routes,
   Route,
   useLocation,
@@ -20,7 +21,7 @@ import {
   WATERCOLOR_PAINTINGS,
 } from "./lib/images";
 import PageFade from "./components/PageFade";
-import { PAGE_META, SITE_URL } from "./lib/pageMeta";
+import { currentPath, PAGE_META, SITE_URL } from "./lib/pageMeta";
 
 const ScrollToTop = () => {
   const location = useLocation();
@@ -38,9 +39,8 @@ const setMeta = (selector: string, attr: string, value: string) => {
 const PageMeta = () => {
   const { pathname } = useLocation();
   useEffect(() => {
-    const path = decodeURIComponent(pathname).toLowerCase();
-    const meta = PAGE_META[path] ?? PAGE_META["/"];
-    const url = SITE_URL + encodeURI(path);
+    const meta = PAGE_META[pathname] ?? PAGE_META["/"];
+    const url = SITE_URL + pathname;
     document.title = meta.title;
     setMeta('meta[name="description"]', "content", meta.description);
     setMeta('link[rel="canonical"]', "href", url);
@@ -53,6 +53,8 @@ const PageMeta = () => {
 
 const AnimatedRoutes = () => {
   const location = useLocation();
+  const moved = currentPath(location.pathname);
+  if (moved) return <Navigate to={moved} replace />;
 
   return (
     // Keyed by path so every page starts hidden and fades in once its pictures are ready
@@ -93,7 +95,7 @@ const AnimatedRoutes = () => {
           }
         />
         <Route
-          path="/oil paintings"
+          path="/oil-paintings"
           element={
             <Gallery
               images={Object.entries(OIL_PAINTINGS).map(([label, image]) => ({
@@ -104,7 +106,7 @@ const AnimatedRoutes = () => {
           }
         />
         <Route
-          path="/screen prints"
+          path="/screen-prints"
           element={
             <Gallery
               images={Object.entries(SCREEN_PRINTS).map(([label, image]) => ({
@@ -115,7 +117,7 @@ const AnimatedRoutes = () => {
           }
         />
         <Route
-          path="/watercolour paintings"
+          path="/watercolour-paintings"
           element={
             <Gallery
               images={Object.entries(WATERCOLOR_PAINTINGS).map(

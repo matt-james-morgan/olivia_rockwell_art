@@ -11,7 +11,7 @@ export const pages = Object.entries(PAGE_META).map(([path, meta]) => ({ path, ..
 export const render = (path: string) =>
   renderToString(
     <StrictMode>
-      <StaticRouter location={encodeURI(path)}>
+      <StaticRouter location={path}>
         <App />
       </StaticRouter>
     </StrictMode>,

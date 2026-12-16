@@ -21,7 +21,7 @@ const setContent = (html, attr, name, value) =>
 
 /** The template with this page's own title, description, address and preview. */
 const withHead = (page) => {
-  const url = siteUrl + (page.path === "/" ? "/" : encodeURI(page.path));
+  const url = siteUrl + page.path;
   let html = swap(template, /<title>[^<]*/, () => `<title>${esc(page.title)}`);
   html = swap(html, /(<link\s+rel="canonical"\s+href=")[^"]*/, (_, start) => start + url);
   html = setContent(html, "name", "description", page.description);
@@ -44,8 +44,8 @@ for (const page of pages) {
 const shell = swap(template, /\s*<link\s+rel="canonical"[^>]*>/, () => "");
 writeFileSync("dist/404.html", swap(shell, /<\/head>/, () => '  <meta name="robots" content="noindex" />\n  </head>'));
 
-// Menu links used to be capitalised ("/Oil Paintings"), so those addresses may be bookmarked.
-// vercel.json sends them here, and the app opens the right gallery.
+// Addresses used to have spaces and capitals ("/Oil Paintings"). vercel.json redirects those; any other
+// spelling is sent here, and the app opens the right gallery.
 writeFileSync("dist/app-shell.html", shell);
 
 rmSync("dist-ssr", { recursive: true });

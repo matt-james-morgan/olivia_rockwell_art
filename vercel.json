@@ -1,4 +1,12 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/((?!.*\\.).*)", "destination": "/app-shell" }]
+  "redirects": [
+    {"source": "/:old([Oo]il(?:%20|\\+| )[Pp]aintings)", "destination": "/oil-paintings", "permanent": true},
+    {"source": "/:old([Ss]creen(?:%20|\\+| )[Pp]rints)", "destination": "/screen-prints", "permanent": true},
+    {"source": "/:old([Ww]atercolour(?:%20|\\+| )[Pp]aintings)", "destination": "/watercolour-paintings", "permanent": true},
+    {"source": "/Collage", "destination": "/collage", "permanent": true},
+    {"source": "/Drawings", "destination": "/drawings", "permanent": true},
+    {"source": "/Illustration", "destination": "/illustration", "permanent": true}
+  ],
+  "rewrites": [{"source": "/((?!.*\\.).*)", "destination": "/app-shell"}]
 }

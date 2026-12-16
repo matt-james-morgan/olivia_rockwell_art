@@ -2,13 +2,14 @@ import { useEffect } from "react";
 import { SECTIONS } from "../constants/Sections";
 import { useNavigate } from "react-router-dom";
 import { preloadGallery, preloadGalleryPreviews } from "@/lib/preload";
+import { galleryPath } from "@/lib/pageMeta";
 import { activateOnKey } from "@/lib/a11y";
 import FadeImage from "./FadeImage";
 
 const Dashboard = () => {
   const navigate = useNavigate();
   const handleNav = (nav: string) => {
-    navigate(nav.toLowerCase()); // page addresses are lower case
+    navigate(nav);
   };
 
   // Fetch each gallery's first pictures in the background so opening one is quick
@@ -29,7 +30,7 @@ const Dashboard = () => {
             onPointerDown={() => preloadGallery(section.label)}
             onFocus={() => preloadGallery(section.label)}
             onClick={() => {
-              handleNav(section.label);
+              handleNav(galleryPath(section.label));
             }}
           >
             {/* Soft placeholder holds the tile's shape while the image fades in */}
