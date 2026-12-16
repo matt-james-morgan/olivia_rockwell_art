@@ -7,7 +7,7 @@ import Gallery from "./components/Gallery";
 import About from "./components/About";
 import Footer from "./components/Footer";
 import {
-  BrowserRouter as Router,
+  Navigate,
   Routes,
   Route,
   useLocation,
@@ -21,6 +21,7 @@ import {
   WATERCOLOR_PAINTINGS,
 } from "./lib/images";
 import PageFade from "./components/PageFade";
+import { currentPath, PAGE_META, SITE_URL } from "./lib/pageMeta";
 
 const ScrollToTop = () => {
   const location = useLocation();
@@ -28,45 +29,6 @@ const ScrollToTop = () => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
   return null;
-};
-
-const SITE_URL = "https://www.orockwell-fineart.com";
-
-const PAGE_META: Record<string, { title: string; description: string }> = {
-  "/": {
-    title: "Olivia Rockwell | Fine Artist — Painting, Drawing & Portraiture",
-    description:
-      "Olivia Rockwell is a Canadian visual artist from Yellowknife, NWT, studying at NSCAD University. Browse her watercolours, oil paintings, drawings, collage, illustration and screen prints.",
-  },
-  "/collage": {
-    title: "Collage | Olivia Rockwell Fine Art",
-    description: "Collage works by Canadian artist Olivia Rockwell.",
-  },
-  "/drawings": {
-    title: "Drawings | Olivia Rockwell Fine Art",
-    description: "Drawings and portrait studies by Canadian artist Olivia Rockwell.",
-  },
-  "/illustration": {
-    title: "Illustration | Olivia Rockwell Fine Art",
-    description: "Illustration work by Canadian artist Olivia Rockwell.",
-  },
-  "/oil paintings": {
-    title: "Oil Paintings | Olivia Rockwell Fine Art",
-    description: "Oil paintings and portraiture by Canadian artist Olivia Rockwell.",
-  },
-  "/screen prints": {
-    title: "Screen Prints | Olivia Rockwell Fine Art",
-    description: "Screen prints by Canadian artist Olivia Rockwell.",
-  },
-  "/watercolour paintings": {
-    title: "Watercolour Paintings | Olivia Rockwell Fine Art",
-    description: "Watercolour paintings by Canadian artist Olivia Rockwell, including landscapes from Nova Scotia, Scotland and England.",
-  },
-  "/about": {
-    title: "About | Olivia Rockwell Fine Art",
-    description:
-      "About Olivia Rockwell, a visual artist from Yellowknife, NWT studying at NSCAD University in Halifax, whose practice centres on portraiture.",
-  },
 };
 
 const setMeta = (selector: string, attr: string, value: string) => {
@@ -77,9 +39,8 @@ const setMeta = (selector: string, attr: string, value: string) => {
 const PageMeta = () => {
   const { pathname } = useLocation();
   useEffect(() => {
-    const path = decodeURIComponent(pathname);
-    const meta = PAGE_META[path] ?? PAGE_META["/"];
-    const url = SITE_URL + encodeURI(path);
+    const meta = PAGE_META[pathname] ?? PAGE_META["/"];
+    const url = SITE_URL + pathname;
     document.title = meta.title;
     setMeta('meta[name="description"]', "content", meta.description);
     setMeta('link[rel="canonical"]', "href", url);
@@ -92,6 +53,8 @@ const PageMeta = () => {
 
 const AnimatedRoutes = () => {
   const location = useLocation();
+  const moved = currentPath(location.pathname);
+  if (moved) return <Navigate to={moved} replace />;
 
   return (
     // Keyed by path so every page starts hidden and fades in once its pictures are ready
@@ -132,7 +95,7 @@ const AnimatedRoutes = () => {
           }
         />
         <Route
-          path="/oil paintings"
+          path="/oil-paintings"
           element={
             <Gallery
               images={Object.entries(OIL_PAINTINGS).map(([label, image]) => ({
@@ -143,7 +106,7 @@ const AnimatedRoutes = () => {
           }
         />
         <Route
-          path="/screen prints"
+          path="/screen-prints"
           element={
             <Gallery
               images={Object.entries(SCREEN_PRINTS).map(([label, image]) => ({
@@ -154,7 +117,7 @@ const AnimatedRoutes = () => {
           }
         />
         <Route
-          path="/watercolour paintings"
+          path="/watercolour-paintings"
           element={
             <Gallery
               images={Object.entries(WATERCOLOR_PAINTINGS).map(
@@ -174,14 +137,14 @@ const AnimatedRoutes = () => {
 
 function App() {
   return (
-    <Router>
+    <>
       <ScrollToTop />
       <PageMeta />
       <Nav />
       <AnimatedRoutes />
       <Footer />
       <Analytics />
-    </Router>
+    </>
   );
 }
 
