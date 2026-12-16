@@ -11,7 +11,7 @@ const Nav = () => {
 
   const handleNav = (nav: string) => {
     setOpen(false);
-    navigate(nav);
+    navigate(nav.toLowerCase()); // page addresses are lower case
   };
 
   return (

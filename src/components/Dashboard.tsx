@@ -8,7 +8,7 @@ import FadeImage from "./FadeImage";
 const Dashboard = () => {
   const navigate = useNavigate();
   const handleNav = (nav: string) => {
-    navigate(nav);
+    navigate(nav.toLowerCase()); // page addresses are lower case
   };
 
   // Fetch each gallery's first pictures in the background so opening one is quick
