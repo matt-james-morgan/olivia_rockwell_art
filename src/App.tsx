@@ -11,6 +11,7 @@ import {
   Routes,
   Route,
   useLocation,
+  Navigate,
 } from "react-router-dom";
 import {
   COLLAGE,
@@ -50,15 +51,15 @@ const PAGE_META: Record<string, { title: string; description: string }> = {
     title: "Illustration | Olivia Rockwell Fine Art",
     description: "Illustration work by Canadian artist Olivia Rockwell.",
   },
-  "/oil paintings": {
+  "/oil-paintings": {
     title: "Oil Paintings | Olivia Rockwell Fine Art",
     description: "Oil paintings and portraiture by Canadian artist Olivia Rockwell.",
   },
-  "/screen prints": {
+  "/screen-prints": {
     title: "Screen Prints | Olivia Rockwell Fine Art",
     description: "Screen prints by Canadian artist Olivia Rockwell.",
   },
-  "/watercolour paintings": {
+  "/watercolour-paintings": {
     title: "Watercolour Paintings | Olivia Rockwell Fine Art",
     description: "Watercolour paintings by Canadian artist Olivia Rockwell, including landscapes from Nova Scotia, Scotland and England.",
   },
@@ -132,7 +133,7 @@ const AnimatedRoutes = () => {
           }
         />
         <Route
-          path="/oil paintings"
+          path="/oil-paintings"
           element={
             <Gallery
               images={Object.entries(OIL_PAINTINGS).map(([label, image]) => ({
@@ -143,7 +144,7 @@ const AnimatedRoutes = () => {
           }
         />
         <Route
-          path="/screen prints"
+          path="/screen-prints"
           element={
             <Gallery
               images={Object.entries(SCREEN_PRINTS).map(([label, image]) => ({
@@ -154,7 +155,7 @@ const AnimatedRoutes = () => {
           }
         />
         <Route
-          path="/watercolour paintings"
+          path="/watercolour-paintings"
           element={
             <Gallery
               images={Object.entries(WATERCOLOR_PAINTINGS).map(
@@ -167,6 +168,10 @@ const AnimatedRoutes = () => {
           }
         />
         <Route path="/about" element={<About />} />
+        {/* Old addresses with spaces. Vercel redirects them too (vercel.json); these cover links followed inside the app. */}
+        <Route path="/oil paintings" element={<Navigate to="/oil-paintings" replace />} />
+        <Route path="/screen prints" element={<Navigate to="/screen-prints" replace />} />
+        <Route path="/watercolour paintings" element={<Navigate to="/watercolour-paintings" replace />} />
       </Routes>
     </PageFade>
   );

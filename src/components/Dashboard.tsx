@@ -29,7 +29,7 @@ const Dashboard = () => {
             onPointerDown={() => preloadGallery(section.label)}
             onFocus={() => preloadGallery(section.label)}
             onClick={() => {
-              handleNav(section.label);
+              handleNav(section.path);
             }}
           >
             {/* Soft placeholder holds the tile's shape while the image fades in */}

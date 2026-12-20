@@ -1,1 +1,8 @@
-{ "routes": [{ "src": "/[^.]+", "dest": "/", "status": 200 }] }
+{
+  "routes": [
+    { "src": "/(?i:oil(?:%20| )paintings)/?", "status": 308, "headers": { "Location": "/oil-paintings" } },
+    { "src": "/(?i:screen(?:%20| )prints)/?", "status": 308, "headers": { "Location": "/screen-prints" } },
+    { "src": "/(?i:watercolour(?:%20| )paintings)/?", "status": 308, "headers": { "Location": "/watercolour-paintings" } },
+    { "src": "/[^.]+", "dest": "/", "status": 200 }
+  ]
+}

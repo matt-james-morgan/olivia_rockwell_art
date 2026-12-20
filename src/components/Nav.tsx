@@ -51,7 +51,7 @@ const Nav = () => {
                 onKeyDown={activateOnKey}
                 className="justify-start text-xl cursor-pointer hover:opacity-70 transition-opacity py-3 px-4 text-black"
                 onPointerDown={() => preloadGallery(section.label)}
-                onClick={() => handleNav(section.label)}
+                onClick={() => handleNav(section.path)}
               >
                 <h2>{section.label}</h2>
               </div>
